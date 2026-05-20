@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unggah Gambar Premium</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        .custom-card { 
+            border: none; 
+            border-radius: 24px; 
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08); 
+            background: #ffffff;
+        }
+        .card-header-primary { 
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8); 
+            border-radius: 24px 24px 0 0 !important; 
+            padding: 35px; 
+        }
+        .btn-premium {
+            padding: 16px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            border-radius: 14px;
+            transition: all 0.3s ease;
+        }
+        .btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+        #previewContainer { 
+            display: none; 
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+        }
+        .preview-img { 
+            max-height: 450px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+            
+            <div class="d-flex justify-content-end mb-4">
+                <a href="lihat.php" class="btn btn-dark px-5 py-3 rounded-pill fw-bold fs-5 shadow-sm">Lihat Daftar Gambar →</a>
+            </div>
+
+            <div class="card custom-card">
+                <div class="card-header card-header-primary text-white text-center">
+                    <h2 class="mb-0 fw-bold tracking-tight">Sistem Unggah Gambar Sederhana</h2>
+                </div>
+                <div class="card-body p-5">
+                    <form action="upload.php" method="post" enctype="multipart/form-data">
+                        <div class="mb-5">
+                            <label class="form-label fw-bold text-dark fs-4 mb-3">Pilih berkas dari komputer Anda:</label>
+                            <input class="form-control form-control-lg p-3 fs-5" type="file" name="fileToUpload" id="fileToUpload" onchange="previewImage()" required>
+                        </div>
+
+                        <div id="previewContainer" class="text-center mb-5 bg-light p-4">
+                            <h4 class="text-secondary fw-semibold mb-3">Pratinjau Gambar Berkas:</h4>
+                            <img id="imagePreview" src="" alt="Pratinjau" class="img-fluid preview-img mb-2">
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" name="submit" class="btn btn-primary btn-premium">Unggah Gambar Sekarang</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function previewImage() {
+    const fileInput = document.getElementById('fileToUpload');
+    const previewContainer = document.getElementById('previewContainer');
+    const imagePreview = document.getElementById('imagePreview');
+    const file = fileInput.files[0];
+    
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            imagePreview.src = e.target.result;
+            previewContainer.style.display = 'block';
+        }
+        reader.readAsDataURL(file);
+    } else {
+        imagePreview.src = "";
+        previewContainer.style.display = 'none';
+    }
+}
+</script>
+
+</body>
+</html>
